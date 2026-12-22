@@ -27,18 +27,24 @@ Connection to a physical ALPSTUGA has not been tested.
 ## Build and flash
 
 Use ESP-IDF **v5.5.6**. The additional mDNS component is pinned in `dependencies.lock`.
+Install [mise](https://mise.jdx.dev/getting-started.html) to manage the Python, CMake, and Ninja versions pinned in `mise.toml`.
+ESP-IDF's installer manages the SDK-specific compiler, `idf.py`, flashing tools, and Python dependencies for the pinned SDK release.
 The following commands are for Linux/macOS. See the [ESP-IDF setup guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32c6/get-started/linux-macos-setup.html) for required OS packages.
 
 ```sh
-git clone --branch v5.5.6 --recursive https://github.com/espressif/esp-idf.git ~/esp/esp-idf-v5.5.6
-cd ~/esp/esp-idf-v5.5.6
-./install.sh esp32c6
-. ./export.sh
-
 cd /path/to/esp32c6-otbr
+mise install
+mise exec -- bash
+
+git clone --branch v5.5.6 --recursive https://github.com/espressif/esp-idf.git ~/esp/esp-idf-v5.5.6
+~/esp/esp-idf-v5.5.6/install.sh esp32c6
+. ~/esp/esp-idf-v5.5.6/export.sh
+
 idf.py set-target esp32c6
 idf.py menuconfig
 ```
+
+For each new terminal, enter the project directory, run `mise exec -- bash`, and source the SDK's `export.sh` before running build, flash, or test commands.
 
 Set your Wi-Fi SSID and password under `Example Connection Configuration`, then save.
 Your local settings are stored in `sdkconfig`, which is excluded from Git. Do not put secrets in the shared `sdkconfig.defaults` file.
