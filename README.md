@@ -36,13 +36,16 @@ cd /path/to/esp32c6-otbr
 mise install
 mise exec -- bash
 
-git clone --branch v5.5.6 --recursive https://github.com/espressif/esp-idf.git ~/esp/esp-idf-v5.5.6
+git clone --branch v5.5.6 --depth 1 --recursive --shallow-submodules \
+  https://github.com/espressif/esp-idf.git ~/esp/esp-idf-v5.5.6
 ~/esp/esp-idf-v5.5.6/install.sh esp32c6
 . ~/esp/esp-idf-v5.5.6/export.sh
 
 idf.py set-target esp32c6
 idf.py menuconfig
 ```
+
+The shallow clone omits repository and submodule history to reduce the download. The SDK itself is still large; `install.sh esp32c6` limits the installed toolchains to the ESP32-C6 target.
 
 For each new terminal, enter the project directory, run `mise exec -- bash`, and source the SDK's `export.sh` before running build, flash, or test commands.
 
