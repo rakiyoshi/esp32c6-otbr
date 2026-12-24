@@ -1,4 +1,4 @@
 [tools]
 python = "3.15.3"
-cmake = "3.30.2"
+cmake = "3.31.12"
 ninja = "1.13.2"
